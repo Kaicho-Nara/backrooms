@@ -264,3 +264,4 @@ li { margin-bottom: 6px; }
 body.at-end .topbar { opacity: 0; pointer-events: none; }
 @media (max-width: 600px) { .finale-title { letter-spacing: 0.22em; padding-left: 0.22em; } .finale.on .finale-title { letter-spacing: 0.26em; } }
 @media (prefers-reduced-motion: reduce) { .finale-title { transition: opacity 1s ease; filter: none; transform: none; } }
+body.at-end #loader { opacity: 0; transition: opacity 0.8s ease; }
