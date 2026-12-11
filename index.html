@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BACKROOMS — 没入型体験イベント（仮）</title>
+<meta name="description" content="インターネットの都市伝説「Backrooms」の世界を歩いて体験する没入型イベント。2027.3.21–3.28 東京たま未来メッセ（京王八王子駅から徒歩2分）。">
+<link rel="stylesheet" href="style.css?v=20">
+</head>
+<body>
+<!-- 背景: スクロールに合わせて Backrooms の Level を順に歩く連番画像（会場の映像ではないイメージ。scripts/blender/web_backrooms.py） -->
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="shade" id="shade" aria-hidden="true"></div>
+
+<div class="hud" aria-hidden="true">
+  <div class="hud-rec"><span class="dot"></span>REC <span id="hudTime">00:00:00</span></div>
+  <div class="hud-level" id="hudLevel">LEVEL 0</div>
+  <div class="hud-note" id="hudNote"></div>
+  <div class="hud-bar"><span id="hudBar"></span></div>
+</div>
+<div class="loader" id="loader"><span id="loaderText">LOADING 0%</span></div>
+
+<header class="topbar">
+  <a class="logo" href="#top">BACKROOMS</a>
+  <div class="top-actions">
+    <!-- チケット: 販売サイトが決まったら href を差し替え、data-soon を外す -->
+    <a class="ticket-btn" href="#" data-soon>TICKET</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="menu-label">MENU</span><span class="bars" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+
+<!-- 開くメニュー -->
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-backdrop" data-close></div>
+  <aside class="menu-inner" role="dialog" aria-label="メニュー">
+    <nav class="menu-nav" aria-label="ページ内メニュー">
+      <a href="#what"><span class="no">01</span><span class="en">ABOUT</span><span class="ja">BACKROOMS とは</span></a>
+      <a href="#info"><span class="no">02</span><span class="en">INFORMATION</span><span class="ja">開催概要</span></a>
+      <a href="#access"><span class="no">03</span><span class="en">ACCESS</span><span class="ja">会場へのアクセス</span></a>
+      <a href="#notes"><span class="no">04</span><span class="en">NOTES</span><span class="ja">ご来場にあたって</span></a>
+    </nav>
+    <div class="menu-ticket">
+      <a class="ticket-big" href="#" data-soon>チケットを購入する <span aria-hidden="true">→</span></a>
+      <p class="soon-note">チケット販売サイトは準備中です</p>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<main id="scroller">
+  <!-- data-level: 背景のどの Level を歩いている間に出すか（画面に固定。その Level の間だけ表示し、切れ目の暗転で消える。main.js） -->
+  <section class="block hero" id="top">
+    <p class="kicker">IMMERSIVE EXPERIENCE EVENT</p>
+    <h1>BACKROOMS</h1>
+    <p class="lead">あなたは、<wbr>現実から<wbr>「ハズレて」<wbr>しまった。</p>
+    <p class="date">2027.3.21 SUN — 3.28 SUN<br>東京たま未来メッセ 展示室A〜D</p>
+    <p class="scroll-hint">SCROLL ↓</p>
+  </section>
+
+  <section class="block lv" id="what" data-level="0">
+    <div class="panel">
+      <p class="lv-tag">01 / BACKROOMS</p>
+      <h2>BACKROOMS とは</h2>
+      <p>2019年、<wbr>海外の<wbr>匿名掲示板に<wbr>投稿された<wbr>一枚の<wbr>写真から<wbr>生まれた、<wbr>インターネットの<wbr>都市伝説。</p>
+      <p>黄ばんだ<wbr>壁紙、<wbr>湿った<wbr>カーペット、<wbr>低く<wbr>うなり続ける<wbr>蛍光灯。<wbr>現実の<wbr>「ハズレ」を<wbr>踏み抜いて<wbr>しまった<wbr>者は、<wbr>どこまでも<wbr>続く<wbr>無人の<wbr>空間に<wbr>迷い込む——。</p>
+    </div>
+  </section>
+
+  <section class="block lv right" data-level="1">
+    <div class="panel">
+      <p class="lv-tag">02 / LEVEL</p>
+      <h2>終わらない階層</h2>
+      <p>その後、<wbr>世界中の<wbr>人々が<wbr>想像を<wbr>書き足し、<wbr>Backrooms は<wbr>「Level」と<wbr>呼ばれる<wbr>無数の<wbr>階層を<wbr>もつ<wbr>世界へと<wbr>広がりました。</p>
+      <p>コンクリートの<wbr>空間、<wbr>配管の<wbr>通路、<wbr>水に<wbr>沈んだ<wbr>部屋——。<wbr>Level ごとに、<wbr>まったく<wbr>違う<wbr>景色が<wbr>待っています。</p>
+    </div>
+  </section>
+
+  <section class="block lv" data-level="2">
+    <div class="panel">
+      <p class="lv-tag">03 / EXPERIENCE</p>
+      <h2>体験</h2>
+      <p>その世界を、<wbr>約2,400㎡の<wbr>会場に<wbr>再現しました。<wbr>手渡されるのは<wbr>懐中電灯<wbr>ひとつ。</p>
+      <p>入口から<wbr>出口まで、<wbr>約45〜60分。<wbr>自分の<wbr>足で<wbr>歩いて、<wbr>抜け出して<wbr>ください。</p>
+    </div>
+  </section>
+
+  <section class="block lv right" data-level="3">
+    <div class="panel">
+      <p class="lv-tag">04 / ENTRANCE</p>
+      <h2>出口を探しに</h2>
+      <p>2027.3.21 SUN — 3.28 SUN<br>東京たま未来メッセ 展示室A〜D</p>
+      <p class="em">どんな Level が<wbr>待っているかは、<wbr>当日、<wbr>会場で。</p>
+      <p><a class="ticket-inline" href="#" data-soon>チケット（準備中）→</a></p>
+    </div>
+  </section>
+
+  <section class="block flow tail" id="info">
+    <div class="panel wide">
+      <h2>INFORMATION</h2>
+      <dl>
+        <dt>会期</dt><dd>2027年3月21日（日）〜 3月28日（日）</dd>
+        <dt>会場</dt><dd>東京たま未来メッセ 展示室A〜D</dd>
+        <dt>所要時間</dt><dd>約45〜60分</dd>
+        <dt>チケット</dt><dd>準備中 <a class="ticket-inline" href="#" data-soon>チケットサイトへ →</a></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block flow tail" id="access">
+    <div class="panel wide">
+      <h2>ACCESS</h2>
+      <p class="addr">東京たま未来メッセ（東京都立多摩産業交流センター）<br>〒192-0046 東京都八王子市明神町3丁目19-2</p>
+      <ul class="walk">
+        <li><span class="line keio">京王線</span>京王八王子駅から<wbr> <b>徒歩2分</b></li>
+        <li><span class="line jr">JR</span>八王子駅<wbr>（北口）から<wbr> <b>徒歩5分</b></li>
+      </ul>
+      <p class="from">新宿から<wbr>約40分<wbr>（京王線特急／<wbr>JR中央線特別快速）</p>
+
+      <!-- 周辺の略図（施設の公式アクセスマップをもとに描いた簡略図。縮尺は正確ではない） -->
+      <figure class="map">
+        <svg viewBox="0 0 640 420" role="img" aria-label="周辺の略図: 東京たま未来メッセは、京王八王子駅の南、JR八王子駅の北東にあります。展示室の入口はれんが通りに面した北西の角です。">
+          <rect width="640" height="420" fill="#14130f"/>
+          <g stroke="#3a3830" stroke-width="2" fill="none">
+            <path d="M0 330 H640"/><path d="M0 250 H640"/><path d="M60 0 V420"/><path d="M200 0 V420"/>
+            <path d="M330 0 V420"/><path d="M590 0 V420"/><path d="M0 120 H640"/>
+          </g>
+          <!-- 桑並木通り（斜め） -->
+          <path d="M20 170 L120 300 L300 300 L520 30" stroke="#4d4a40" stroke-width="7" fill="none"/>
+          <!-- れんが通り -->
+          <path d="M260 150 L640 250" stroke="#6e6a5c" stroke-width="9" fill="none"/>
+          <text x="420" y="178" fill="#a8a28c" font-size="13" transform="rotate(15 420 178)">れんが通り</text>
+          <!-- JR 線 -->
+          <path d="M0 380 H640" stroke="#8d8a7e" stroke-width="5" fill="none"/>
+          <path d="M0 380 H640" stroke="#14130f" stroke-width="2" stroke-dasharray="14 10" fill="none"/>
+          <!-- 京王線 -->
+          <path d="M360 110 L640 200" stroke="#8d8a7e" stroke-width="5" fill="none"/>
+          <path d="M360 110 L640 200" stroke="#14130f" stroke-width="2" stroke-dasharray="10 8" fill="none"/>
+          <!-- 駅 -->
+          <rect x="70" y="350" width="130" height="50" fill="#5b5850"/>
+          <text x="135" y="381" fill="#f4f1e6" font-size="16" text-anchor="middle">JR 八王子駅</text>
+          <text x="135" y="342" fill="#a8a28c" font-size="12" text-anchor="middle">北口</text>
+          <g transform="rotate(18 335 90)"><rect x="270" y="65" width="130" height="50" fill="#5b5850"/>
+          <text x="335" y="96" fill="#f4f1e6" font-size="16" text-anchor="middle">京王八王子駅</text></g>
+          <!-- 会場 -->
+          <path d="M335 170 L520 218 L500 300 L335 300 Z" fill="#e8d27a"/>
+          <text x="425" y="262" fill="#14130f" font-size="15" font-weight="bold" text-anchor="middle">東京たま未来メッセ</text>
+          <circle cx="340" cy="175" r="7" fill="#e33"/>
+          <text x="288" y="200" fill="#f4f1e6" font-size="12" text-anchor="middle">展示室入口</text>
+          <!-- 歩く道（点線） -->
+          <path d="M200 350 L210 300 L300 300 L330 185" stroke="#f4f1e6" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>
+          <path d="M318 128 L340 168" stroke="#f4f1e6" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>
+          <text x="236" y="322" fill="#f4f1e6" font-size="12">徒歩5分</text>
+          <text x="352" y="146" fill="#f4f1e6" font-size="12">徒歩2分</text>
+          <!-- 方位 -->
+          <g transform="translate(600 44)"><path d="M0 -18 L7 6 L0 0 L-7 6 Z" fill="#f4f1e6"/><text y="22" fill="#f4f1e6" font-size="12" text-anchor="middle">N</text></g>
+        </svg>
+        <figcaption>周辺の略図<wbr>（縮尺は<wbr>正確では<wbr>ありません）。<wbr>展示室の<wbr>入口は、<wbr>れんが通りに<wbr>面した<wbr>建物の<wbr>北西の角です。</figcaption>
+      </figure>
+      <p class="links">
+        <a href="https://www.tamaskc.metro.tokyo.lg.jp/access/" target="_blank" rel="noopener">施設の公式アクセス案内 ↗</a>
+        <a href="https://www.openstreetmap.org/search?query=%E6%9D%B1%E4%BA%AC%E3%81%9F%E3%81%BE%E6%9C%AA%E6%9D%A5%E3%83%A1%E3%83%83%E3%82%BB" target="_blank" rel="noopener">地図で開く ↗</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="block flow tail" id="notes">
+    <div class="panel wide">
+      <h2>ご来場にあたって</h2>
+      <ul>
+        <li>会場内は<wbr>暗い場所が<wbr>あります。<wbr>入場時に<wbr>懐中電灯を<wbr>お貸しします。</li>
+        <li>点滅する<wbr>照明・<wbr>大きな音の<wbr>演出が<wbr>あります。</li>
+        <li>歩きやすい<wbr>靴で<wbr>お越しください。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="block flow footer">
+    <p class="small">背景の映像は<wbr>イメージです<wbr>（実際の<wbr>会場の様子では<wbr>ありません）。</p>
+    <p class="small">© 2027 BACKROOMS 没入型体験イベント（仮）</p>
+  </footer>
+</main>
+
+<script src="data/walk.js?v=20"></script>
+<script src="main.js?v=20"></script>
+</body>
+</html>
