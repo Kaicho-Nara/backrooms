@@ -196,6 +196,17 @@
   });
 
   window.addEventListener("scroll", onScroll, { passive: true });
+  // ---- 最後の画面: 半分以上見えたら BACKROOMS の文字を浮かべ、上のロゴ・メニューを消す。戻ると元に戻る
+  var finale = document.getElementById("finale");
+  if (finale && "IntersectionObserver" in window) {
+    var finaleObs = new IntersectionObserver(function (es) {
+      var on = es[0].intersectionRatio >= 0.55;
+      finale.classList.toggle("on", on);
+      document.body.classList.toggle("at-end", on);
+    }, { threshold: [0, 0.55, 1] });
+    finaleObs.observe(finale);
+  }
+
   window.addEventListener("resize", function () {
     if (pickSet() !== set) {      // 縦横が変わった → もう一方の映像を読み直す（今の画像は読み終わるまで表示に使う）
       set = pickSet(); gen++;     // 新しい画像がそろうまでは、画面に残っている絵がそのまま見える
