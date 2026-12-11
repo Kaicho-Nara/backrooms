@@ -200,10 +200,10 @@
   var finale = document.getElementById("finale");
   if (finale && "IntersectionObserver" in window) {
     var finaleObs = new IntersectionObserver(function (es) {
-      var on = es[0].intersectionRatio >= 0.55;
+      var on = es[0].intersectionRatio >= 0.4;
       finale.classList.toggle("on", on);
       document.body.classList.toggle("at-end", on);
-    }, { threshold: [0, 0.55, 1] });
+    }, { threshold: [0, 0.4, 0.7, 1] });
     finaleObs.observe(finale);
   }
 

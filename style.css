@@ -251,7 +251,7 @@ li { margin-bottom: 6px; }
 @media (max-width: 600px) { dl { grid-template-columns: 5.2em 1fr; gap: 6px 12px; } }
 
 /* 最後の画面: 一面まっ暗に BACKROOMS の文字だけ。見えたら文字がゆっくり浮かび、上のロゴやメニューは消える */
-.finale { position: relative; z-index: 3; height: 100vh; height: 100svh; background: #000; display: flex; align-items: center; justify-content: center; }
+.finale { position: relative; z-index: 3; height: 100vh; height: 100lvh; background: #000; display: flex; align-items: center; justify-content: center; }
 .finale-title {
   margin: 0; padding-left: 0.3em;
   font-family: var(--mono); font-weight: 400; color: var(--ink);
@@ -265,3 +265,7 @@ body.at-end .topbar { opacity: 0; pointer-events: none; }
 @media (max-width: 600px) { .finale-title { letter-spacing: 0.22em; padding-left: 0.22em; } .finale.on .finale-title { letter-spacing: 0.26em; } }
 @media (prefers-reduced-motion: reduce) { .finale-title { transition: opacity 1s ease; filter: none; transform: none; } }
 body.at-end #loader { opacity: 0; transition: opacity 0.8s ease; }
+/* iPhone の Safari は下までスクロールするとアドレスバーが縮んで画面が高くなり、最後の画面の上にフッターの注意書きがのぞく。
+   → 最後の画面は「いちばん高くなったときの画面」の高さにし、さらに最後の画面に入ったらフッターも消す（2026-12-11 実機での指摘） */
+.footer { transition: opacity 0.8s ease; }
+body.at-end .footer { opacity: 0; }
