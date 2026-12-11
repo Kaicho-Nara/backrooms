@@ -244,3 +244,8 @@ li { margin-bottom: 6px; }
 
 /* SCROLL の案内: スマホでは左下の REC / Level 表示と重ならないよう少し上に（2026-12-11 「SCROLL が小さすぎる」の指摘で大きくした） */
 @media (max-width: 600px) { .hero .scroll-hint { bottom: 150px; } }
+
+/* かっこや日付の途中で折り返さない（「（」だけが行末に残る、「日）」が次の行に行くのを防ぐ）。2026-12-11 スマホでの指摘 */
+.nb { white-space: nowrap; }
+/* 見出しの列（会期・会場など）はスマホでは狭くして、右の列に余裕を */
+@media (max-width: 600px) { dl { grid-template-columns: 5.2em 1fr; gap: 6px 12px; } }
